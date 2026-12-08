@@ -1,0 +1,26 @@
+[package]
+name = "SigmaOS-dnsutils"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "DNS resolver toolkit: dig/host/nslookup over real DNS wire protocol"
+
+[lib]
+name = "sigmaos_dnsutils"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dig"
+path = "src/dig.rs"
+
+[[bin]]
+name = "host"
+path = "src/host.rs"
+
+[[bin]]
+name = "nslookup"
+path = "src/nslookup.rs"
+
+[dependencies]
+
+[workspace]

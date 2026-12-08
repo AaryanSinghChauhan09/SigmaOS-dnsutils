@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-dnsutils"
+tier = 3
+stability = "beta"
+language = "rust"
+description = "DNS resolver toolkit: dig/host/nslookup over real DNS wire protocol"
+upstream = []
+
+[contract]
+provides = ["dig", "host", "nslookup", "sigmaos-dns"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "DNSSEC + TCP fallback"

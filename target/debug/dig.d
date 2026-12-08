@@ -1,0 +1,1 @@
+/home/aaryansinghchauhan/sigmaos-work/SigmaOS-dnsutils/target/debug/dig: /home/aaryansinghchauhan/sigmaos-work/SigmaOS-dnsutils/src/dig.rs /home/aaryansinghchauhan/sigmaos-work/SigmaOS-dnsutils/src/lib.rs
