@@ -1,1 +1,0 @@
-/home/aaryansinghchauhan/sigmaos-work/SigmaOS-dnsutils/target/debug/nslookup: /home/aaryansinghchauhan/sigmaos-work/SigmaOS-dnsutils/src/lib.rs /home/aaryansinghchauhan/sigmaos-work/SigmaOS-dnsutils/src/nslookup.rs
