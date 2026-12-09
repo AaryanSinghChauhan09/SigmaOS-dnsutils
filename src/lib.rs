@@ -166,6 +166,8 @@ pub enum Record {
 #[derive(Debug)]
 pub struct Response {
     pub id: u16,
+    /// Raw header flags (QR/AA/TC/RD/RA/Z/AD/CD) for faithful dig output.
+    pub flags: u16,
     pub rcode: u8,
     pub authoritative: bool,
     pub questions: Vec<Question>,
@@ -474,6 +476,7 @@ pub fn parse_response(buf: &[u8]) -> Result<Response, DnsError> {
     }
     Ok(Response {
         id,
+        flags,
         rcode: (flags & 0xF) as u8,
         authoritative: flags & 0x0400 != 0,
         questions,
@@ -524,20 +527,39 @@ pub fn resolve(name: &str, qtype: QType, server: Option<SocketAddr>) -> Result<R
     let sock = UdpSocket::bind("0.0.0.0:0")?;
     sock.set_read_timeout(Some(Duration::from_secs(5)))?;
     let mut last_err = DnsError::Timeout;
-    for srv in servers {
+    'servers: for srv in servers {
         if sock.send_to(&wire, srv).is_err() {
             continue;
         }
         let mut buf = [0u8; 4096];
-        match sock.recv_from(&mut buf) {
-            Ok((n, _)) => {
-                let resp = parse_response(&buf[..n])?;
-                if resp.rcode != 0 {
-                    return Err(DnsError::Rcode(resp.rcode));
+        // skip stray datagrams: only accept a response that answers our
+        // query id, has QR set, and actually came from the server asked
+        for _ in 0..8 {
+            match sock.recv_from(&mut buf) {
+                Ok((n, src)) => {
+                    if src != srv {
+                        continue;
+                    }
+                    let resp = match parse_response(&buf[..n]) {
+                        Ok(r) => r,
+                        Err(_) => continue,
+                    };
+                    if resp.id != 0x1234 || resp.flags & 0x8000 == 0 {
+                        continue;
+                    }
+                    if resp.rcode != 0 {
+                        return Err(DnsError::Rcode(resp.rcode));
+                    }
+                    return Ok(resp);
                 }
-                return Ok(resp);
+                Err(e) => {
+                    last_err = match e.kind() {
+                        io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut => DnsError::Timeout,
+                        _ => DnsError::Io(e),
+                    };
+                    continue 'servers;
+                }
             }
-            Err(e) => last_err = DnsError::Io(e),
         }
     }
     Err(last_err)
@@ -551,15 +573,19 @@ pub fn reverse_name(addr: &str) -> String {
     }
     if let Ok(v6) = addr.parse::<Ipv6Addr>() {
         let s = v6.segments();
-        let mut nibbles = String::new();
+        // ip6.arpa lists the 32 nibbles of the address in reverse order
+        let mut nibbles = Vec::with_capacity(32);
         for seg in s {
             for shift in (0..4).rev() {
-                let d = (seg >> (shift * 4)) & 0xF;
-                nibbles.push_str(&format!("{:x}.", d));
+                nibbles.push((seg >> (shift * 4)) & 0xF);
             }
         }
-        nibbles.push_str("ip6.arpa");
-        return nibbles;
+        let mut out = String::new();
+        for d in nibbles.iter().rev() {
+            out.push_str(&format!("{d:x}."));
+        }
+        out.push_str("ip6.arpa");
+        return out;
     }
     addr.to_string()
 }
@@ -675,14 +701,25 @@ pub fn dig_output(resp: &Response, server: &SocketAddr, qname: &str, qt: QType) 
         rcode_name(resp.rcode),
         resp.id
     ));
+    // dig-style flag rendering from the raw header bits
+    const FLAG_BITS: &[(u16, &str)] = &[
+        (0x8000, "qr"),
+        (0x0400, "aa"),
+        (0x0200, "tc"),
+        (0x0100, "rd"),
+        (0x0080, "ra"),
+        (0x0040, "z"),
+        (0x0020, "ad"),
+        (0x0010, "cd"),
+    ];
+    let flags: Vec<&str> = FLAG_BITS
+        .iter()
+        .filter(|(b, _)| resp.flags & b != 0)
+        .map(|(_, n)| *n)
+        .collect();
     s.push_str(&format!(
-        ";; flags: {} {}; QUERY: 1, ANSWER: {}, AUTHORITY: {}, ADDITIONAL: {}\n\n",
-        if resp.authoritative {
-            "qr aa"
-        } else {
-            "qr rd ra"
-        },
-        "",
+        ";; flags: {}; QUERY: 1, ANSWER: {}, AUTHORITY: {}, ADDITIONAL: {}\n\n",
+        flags.join(" "),
         resp.answers.len(),
         resp.authorities.len(),
         resp.additionals.len()
