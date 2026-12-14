@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dnsutils
 - **Description:** DNS resolver toolkit: dig/host/nslookup over real DNS wire protocol
-- **Implementation:** Rust crate — 4 source file(s), ~1045 LOC
+- **Implementation:** Rust crate — 5 source file(s), ~1068 LOC
 - **Language:** rust · **Maturity:** Implemented
-- **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** dnsutils: fix ip6.arpa nibble order, validate responses, real flag rendering (2026-12-09)
-- **Working tree:** 1 uncommitted change(s)
+- **Tests:** `tests/` present · **CI workflows:** 2
+- **Last commit:** chore: add standard SigmaOS files to SigmaOS-dnsutils (2026-12-11)
+- **Working tree:** clean
 
 ## Connection status
 
