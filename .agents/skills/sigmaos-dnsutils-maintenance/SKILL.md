@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dnsutils-maintenance
-description: Maintain SigmaOS-dnsutils (system): DNS resolver toolkit: dig/host/nslookup over real DNS wire protocol
+description: "Maintain SigmaOS-dnsutils (system): DNS resolver toolkit: dig/host/nslookup over real DNS wire protocol"
 ---
 
 # SigmaOS-dnsutils Maintenance & Parity Skill
