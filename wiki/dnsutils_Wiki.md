@@ -6,7 +6,7 @@ DNS resolver toolkit: dig/host/nslookup over real DNS wire protocol
 
 SigmaOS-dnsutils is a SigmaOS component. **Language:** rust · **Tier:** 3 · **Stability:** beta
 
-**Provides:** `dig` `host` `nslookup` `sigmaos-dns`
+**Provides:** `dig`, `host`, `nslookup`, `sigmaos-dns`
 
 **Depends on:** (none)
 
