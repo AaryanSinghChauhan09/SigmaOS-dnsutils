@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: DNS resolver toolkit: dig/host/nslookup over real DNS wire protocol
- DNS resolver toolkit: dig/host/nslookup over real DNS wire protocol
+ SigmaOS component: DNS resolver toolkit: dig/host/nslookup over real DNS wire protocol
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
