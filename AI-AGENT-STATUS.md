@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dnsutils
 - **Description:** DNS resolver toolkit: dig/host/nslookup over real DNS wire protocol
-- **Implementation:** Rust — 6 source file(s), ~1171 LOC + 1 shell script(s), ~79 LOC
+- **Implementation:** Rust — 6 source file(s), ~1171 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** skills: add Kali Linux benchmarks to parity skill (2026-12-24)
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
 - **Working tree:** clean
 
 ## Connection status
