@@ -1,6 +1,7 @@
 ## SigmaOS-dnsutils
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-dnsutils — Development Plan
 - [dnsutils_Wiki](dnsutils_Wiki.md) — SigmaOS-dnsutils Component Wiki
 
 ## Fleet
