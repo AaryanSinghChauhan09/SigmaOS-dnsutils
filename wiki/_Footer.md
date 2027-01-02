@@ -1,0 +1,1 @@
+**SigmaOS-dnsutils** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-dnsutils) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-dnsutils/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
